@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Animations from "@/components/providers/Animations";
 import Hero from "@/components/sections/Hero";
@@ -15,10 +14,6 @@ import Nav from "@/components/chrome/Nav";
 import Rail from "@/components/chrome/Rail";
 import s from "./page.module.css";
 
-const Preloader = dynamic(() => import("@/components/chrome/Preloader"), {
-  ssr: false,
-});
-
 export default function Page() {
   return (
     <SmoothScroll>
@@ -28,7 +23,6 @@ export default function Page() {
       </a>
 
       <Animations />
-      <Preloader />
       <Cursor />
       <Nav />
       <Rail />
