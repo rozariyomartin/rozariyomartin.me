@@ -1,0 +1,479 @@
+.field {
+  position: relative;
+  z-index: 1;
+}
+
+.kickerAlt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--bone-700);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: var(--step--2);
+}
+
+/* ---------------- filters ---------------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  color: var(--bone-400);
+  transition:
+    border-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out),
+    opacity 0.35s var(--ease-out);
+}
+
+.filter:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.filterCount {
+  font-size: 9px;
+  color: var(--bone-700);
+  transition: color 0.35s var(--ease-out);
+}
+
+.filter:hover:not(:disabled) {
+  border-color: var(--bone-700);
+  color: var(--bone-100);
+}
+
+.filter[data-active="true"] {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--ink-900);
+}
+
+.filter[data-active="true"] .filterCount {
+  color: rgba(8, 9, 10, 0.6);
+}
+
+/* ---------------- list ---------------- */
+
+.list {
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.row {
+  background: var(--ink-900);
+  transition: background-color 0.5s var(--ease-out);
+}
+
+.row[data-open="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(92, 116, 255, 0.035),
+    rgba(8, 9, 10, 1) 40%
+  );
+}
+
+.rowHeading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.rowHead {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.9rem 1.25rem;
+  width: 100%;
+  padding: clamp(1rem, 0.8rem + 0.8vw, 1.5rem) clamp(1rem, 0.8rem + 1vw, 1.75rem);
+  text-align: left;
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.rowHead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.row[data-open="true"] .rowHead::before {
+  transform: scaleY(1);
+}
+
+.rowHead:hover {
+  background: rgba(233, 229, 221, 0.022);
+}
+
+@media (min-width: 880px) {
+  .rowHead {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+}
+
+.rowIndex {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--bone-700);
+  padding-top: 0.45rem;
+  transition: color 0.4s var(--ease-out);
+}
+
+.row[data-open="true"] .rowIndex {
+  color: var(--signal);
+}
+
+.rowTitleWrap {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--bone-100);
+  transition: color 0.4s var(--ease-out);
+}
+
+.rowHead:hover .rowTitle {
+  color: var(--signal);
+}
+
+.rowBlurb {
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--bone-400);
+  max-width: 62ch;
+}
+
+.rowMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  padding-top: 0.45rem;
+  text-align: right;
+}
+
+.rowCat {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-200);
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.rowEvent {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--bone-700);
+  white-space: nowrap;
+}
+
+/* Authored vs solved — stated outright, because two of the four challenges
+   in this list are ones he designed. */
+.rowRole {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+  white-space: nowrap;
+}
+
+.rowRole[data-role="Author"] {
+  color: var(--signal);
+}
+
+/* ---------------- load more ---------------- */
+
+.more {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 0.9rem + 2vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(233, 229, 221, 0.024);
+}
+
+@media (min-width: 860px) {
+  .more {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.moreText {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--bone-400);
+}
+
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bone-100);
+  white-space: nowrap;
+  transition:
+    border-color 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.moreBtn:hover {
+  border-color: var(--signal);
+  background: var(--signal-glow);
+  transform: translateY(-2px);
+}
+
+.rowToggle {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.4rem;
+}
+
+/* Below 880px the head is a 3-column grid, so the toggle became a fourth
+   child and wrapped onto a row of its own — a stray dash under the blurb.
+   The entire row is already the tap target, so it just goes away. */
+@media (max-width: 879px) {
+  .rowToggle {
+    display: none;
+  }
+}
+
+.rowToggle i {
+  position: absolute;
+  background: var(--bone-400);
+  transition:
+    transform 0.5s var(--ease-expo),
+    background-color 0.4s var(--ease-out);
+}
+
+.rowToggle i:first-child {
+  left: 0;
+  top: 4.5px;
+  width: 10px;
+  height: 1px;
+}
+
+.rowToggle i:last-child {
+  left: 4.5px;
+  top: 0;
+  width: 1px;
+  height: 10px;
+}
+
+.row[data-open="true"] .rowToggle i {
+  background: var(--signal);
+}
+
+.row[data-open="true"] .rowToggle i:last-child {
+  transform: scaleY(0);
+}
+
+/* ---------------- panel ---------------- */
+
+.panel {
+  overflow: hidden;
+}
+
+.panelInner {
+  padding: 0 clamp(1rem, 0.8rem + 1vw, 1.75rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  margin-top: -0.5rem;
+}
+
+.panelGrid {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  padding-top: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 940px) {
+  .panelGrid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.block {
+  min-width: 0;
+}
+
+.blockArtefact {
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 1rem;
+}
+
+/* ---- chain ---- */
+
+.chain {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--bone-400);
+}
+
+.stepNum {
+  font-size: 10px;
+  color: var(--bone-700);
+  padding-top: 0.3em;
+}
+
+/* the connector that makes it read as a chain rather than a list */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 1.05rem;
+  top: 1.35rem;
+  bottom: -1px;
+  width: 1px;
+  background: var(--line-soft);
+}
+
+.step:last-child::before {
+  display: none;
+}
+
+.stepNum {
+  position: relative;
+  z-index: 1;
+  background: var(--ink-900);
+  width: 2.1rem;
+}
+
+.row[data-open="true"] .stepNum {
+  background: #0a0a0c;
+}
+
+.stepText {
+  min-width: 0;
+}
+
+/* ---- insight + link ---- */
+
+.footRow {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  padding-top: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .footRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem;
+  }
+}
+
+.insight {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.insightQuote {
+  margin: 0;
+}
+
+.insightQuote p {
+  font-size: clamp(1.2rem, 0.9rem + 1.5vw, 1.9rem);
+  line-height: 1.26;
+  letter-spacing: -0.018em;
+  color: var(--bone-100);
+  max-width: 42ch;
+}
+
+.insightCap {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+}
+
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--bone-200);
+  white-space: nowrap;
+  transition:
+    border-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    background-color 0.4s var(--ease-out);
+}
+
+.repo span:first-child {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.repo:hover {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--ink-900);
+}

@@ -1,0 +1,131 @@
+.rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100dvh;
+  width: var(--rail-w);
+  z-index: 700;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding-block: 2rem;
+  border-right: 1px solid var(--line-soft);
+  background: rgba(8, 9, 10, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (min-width: 1180px) {
+  .rail {
+    display: flex;
+  }
+}
+
+/* ---------- numeric readout ---------- */
+
+.rail__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--bone-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail__readout i {
+  font-style: normal;
+  opacity: 0.35;
+  margin-inline: 1px;
+}
+
+/* ---------- progress track ---------- */
+
+.rail__track {
+  position: relative;
+  width: 1px;
+  height: 74px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: top;
+  will-change: transform;
+}
+
+/* ---------- section ticks ---------- */
+
+.rail__list {
+  display: flex;
+  flex-direction: column;
+  /* `stretch` + a full-width list, otherwise each <li> shrinks to the 14px
+     tick and the buttons end up 14px wide — well under a usable target. */
+  align-items: stretch;
+  gap: 0.55rem;
+  width: 100%;
+  padding-inline: 0.45rem;
+}
+
+.rail__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 26px;
+  padding-block: 0.55rem;
+}
+
+.rail__tick {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: var(--bone-700);
+  transition:
+    width 0.45s var(--ease-expo),
+    background-color 0.45s var(--ease-out);
+}
+
+.rail__item:hover .rail__tick {
+  width: 22px;
+  background: var(--bone-200);
+}
+
+.rail__item[data-active="true"] .rail__tick {
+  width: 26px;
+  background: var(--signal);
+}
+
+/* label that slides out on hover / when active */
+.rail__name {
+  position: absolute;
+  left: calc(100% + 0.35rem);
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone-100);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.38s var(--ease-out),
+    transform 0.38s var(--ease-out);
+  pointer-events: none;
+}
+
+.rail__item:hover .rail__name,
+.rail__item[data-active="true"] .rail__name {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail__item[data-active="true"] .rail__name {
+  color: var(--signal);
+}

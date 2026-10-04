@@ -1,0 +1,495 @@
+/* ============================================================
+   HERO — black field.
+   The drama comes from scale and motion, not from a colour wash.
+   ============================================================ */
+
+.hero {
+  position: relative;
+  /* Tall enough to hold the sequence, short enough not to feel like
+     a waiting room. The stage is sticky for the extra height. */
+  height: 220svh;
+  background: var(--ink-900);
+  color: var(--bone-100);
+  overflow: clip;
+}
+
+/* CSS sticky rather than a ScrollTrigger pin — it cannot desync, and it
+   costs nothing on the main thread. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Everything above the meta strip. Giving the strip its own flex row means
+   the statement can be `inset: 0` inside this and still be structurally
+   incapable of overlapping it — no magic numbers to keep in sync. */
+.frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Soft falloff so the type always wins over the field. */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 62% at 52% 44%, rgba(8, 9, 10, 0) 0%, rgba(8, 9, 10, 0.5) 72%, rgba(8, 9, 10, 0.82) 100%),
+    linear-gradient(to top, rgba(8, 9, 10, 0.8) 0%, rgba(8, 9, 10, 0) 46%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  padding-inline: var(--gutter);
+  max-width: 1560px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+@media (min-width: 1180px) {
+  .hero__content {
+    padding-left: calc(var(--gutter) + var(--rail-w));
+    padding-right: calc(var(--gutter) + 84px);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1179px) {
+  .hero__content {
+    padding-right: calc(var(--gutter) + 84px);
+  }
+}
+
+/* ---------------- eyebrow ---------------- */
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: var(--step--2);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-400);
+  flex-wrap: wrap;
+}
+
+.eyebrowRule {
+  flex: 1;
+  min-width: 24px;
+  max-width: 160px;
+  height: 1px;
+  background: var(--line);
+}
+
+.eyebrowPlace {
+  color: var(--bone-600);
+}
+
+.eyebrowStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  color: var(--signal-bright);
+}
+
+.eyebrowStatus i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--signal-glow);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(92, 116, 255, 0);
+  }
+}
+
+@media (max-width: 620px) {
+  .eyebrowStatus {
+    margin-left: 0;
+  }
+}
+
+/* ---------------- title ---------------- */
+
+.title {
+  font-size: min(15.4vw, 21vh, 14rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  margin-left: -0.055em;
+  display: block;
+  color: var(--bone-100);
+  transform-origin: left bottom;
+  will-change: transform, opacity;
+}
+
+.title__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.title__word {
+  display: flex;
+  align-items: baseline;
+}
+
+.title__gap {
+  width: 0.26em;
+  flex-shrink: 0;
+}
+
+.title__charWrap {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.07em;
+  margin-block: -0.07em;
+}
+
+.title__char {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* ---------------- rule ---------------- */
+
+.hero__rule {
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--signal) 0%,
+    var(--line-strong) 26%,
+    transparent 72%
+  );
+  transform-origin: left;
+  margin-block: clamp(0.2rem, 1vw, 0.9rem);
+  width: 100%;
+}
+
+/* ---------------- lower block ---------------- */
+
+.hero__lower {
+  display: grid;
+  gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  padding-bottom: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  will-change: transform, opacity;
+}
+
+.hero__pitch {
+  display: grid;
+  gap: clamp(0.85rem, 0.6rem + 1vw, 1.4rem);
+}
+
+@media (min-width: 900px) {
+  .hero__pitch {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+}
+
+.kicker {
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  max-width: 20ch;
+  color: var(--bone-100);
+}
+
+.kicker .editorial {
+  color: var(--signal-bright);
+  font-style: italic;
+}
+
+.body {
+  font-size: var(--step-0);
+  color: var(--bone-400);
+  line-height: 1.55;
+  max-width: 42ch;
+  padding-bottom: 0.2rem;
+}
+
+/* ---------------- cta ---------------- */
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  background: var(--bone-100);
+  color: var(--ink-900);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 2px;
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.ctaPrimary:hover {
+  background: var(--signal);
+  color: var(--bone-100);
+  transform: translateY(-2px);
+}
+
+.ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.85rem;
+  color: var(--bone-200);
+  transition:
+    border-color 0.4s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+.ctaGhost__key {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--bone-700);
+  transition: color 0.4s var(--ease-out);
+}
+
+.ctaGhost__arrow {
+  font-size: 0.75rem;
+  color: var(--bone-700);
+  transition:
+    color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.ctaGhost:hover {
+  border-color: var(--signal);
+  background: var(--signal-glow);
+  color: var(--bone-100);
+}
+
+.ctaGhost:hover .ctaGhost__key,
+.ctaGhost:hover .ctaGhost__arrow {
+  color: var(--signal-bright);
+}
+
+.ctaGhost:hover .ctaGhost__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------------- the statement the sequence resolves to ---------------- */
+
+.statement {
+  position: absolute;
+  /* Bounded by `.frame`, which sits entirely above the meta strip. */
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.02em;
+  padding-inline: var(--gutter);
+  font-size: min(11.5vw, 17vh, 9rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin-left: -0.05em;
+  color: var(--bone-100);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1180px) {
+  .statement {
+    padding-left: calc(var(--gutter) + var(--rail-w));
+  }
+}
+
+/* Same typeface as the rest of the statement — the accent colour is the
+   only thing separating the two halves. A serif italic here read as a
+   different voice entirely, which is not the voice this site speaks in. */
+.statementAlt {
+  color: var(--signal-bright);
+}
+
+/* ---------------- meta strip ---------------- */
+
+.hero__meta {
+  position: relative;
+  z-index: 4;
+  /* Never let flex squash the strip — its height is what `--meta-h` tracks. */
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border-top: 1px solid var(--line);
+  max-width: 1560px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .hero__meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .hero__meta {
+    padding-left: var(--rail-w);
+  }
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.7rem var(--gutter);
+  background: var(--ink-900);
+}
+
+.metaItem__k {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+}
+
+.metaItem__v {
+  font-size: 0.78rem;
+  color: var(--bone-200);
+}
+
+/* ---------------- kinetic term stack ---------------- */
+
+.terms {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 84px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--line-soft);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
+@media (max-width: 900px) {
+  .terms {
+    display: none;
+  }
+}
+
+.termsTrack {
+  display: flex;
+  flex-direction: column;
+  animation: terms-run 42s linear infinite;
+  will-change: transform;
+}
+
+@keyframes terms-run {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.termsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-block: 0.5rem;
+}
+
+.term {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  /* Decorative marquee, deliberately below the readable threshold. */
+  color: #56544f;
+  white-space: nowrap;
+  transition: color 0.5s var(--ease-out);
+}
+
+.term:nth-child(3n) {
+  color: #6e6b66;
+}
+
+.term:hover {
+  color: var(--signal-bright);
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .statement {
+    display: none;
+  }
+
+  .termsTrack {
+    animation: none;
+  }
+}

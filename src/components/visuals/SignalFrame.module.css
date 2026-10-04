@@ -1,0 +1,125 @@
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* ---------------- byte arithmetic ---------------- */
+
+.math {
+  display: grid;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+}
+
+.mathRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--step--1);
+  color: var(--bone-400);
+}
+
+.mathRow:last-child {
+  border-bottom: 0;
+}
+
+.mathStrong {
+  color: var(--signal);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--bone-200);
+}
+
+.mathStrong .num {
+  color: var(--signal);
+}
+
+/* ---------------- layout bar ---------------- */
+
+.layout {
+  display: flex;
+  height: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.layoutHeader {
+  /* 216 / 1,680,216 of the total, which is far too small to see — so it is
+     drawn at a legible minimum and labelled instead. */
+  flex: 0 0 13%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--signal) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.layoutBody {
+  flex: 1;
+  background: linear-gradient(90deg, rgba(233, 229, 221, 0.16), rgba(233, 229, 221, 0.06));
+}
+
+/* ---------------- viewer ---------------- */
+
+.viewer {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--ink-850);
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.planes {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  gap: 1px;
+  padding: 1px;
+  background: rgba(8, 9, 10, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.plane {
+  padding: 0.3rem 0.5rem;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--bone-400);
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.plane:hover {
+  color: var(--bone-100);
+}
+
+.plane[data-active="true"] {
+  background: var(--signal);
+  color: var(--ink-900);
+}
+
+.caption {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+}

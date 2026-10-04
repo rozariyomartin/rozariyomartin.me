@@ -1,0 +1,6 @@
+.sep {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  margin-inline: auto;
+}

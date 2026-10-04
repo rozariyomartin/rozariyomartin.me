@@ -1,0 +1,247 @@
+/* ============================================================
+   shared
+   ============================================================ */
+
+.kickerAlt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--bone-700);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: var(--step--2);
+}
+
+.toolkit,
+.path {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   toolkit
+   ============================================================ */
+
+.grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.group {
+  background: var(--ink-900);
+  padding: clamp(1.25rem, 1rem + 1.2vw, 1.85rem);
+  transition: background-color 0.5s var(--ease-out);
+}
+
+.group:hover {
+  background: rgba(233, 229, 221, 0.022);
+}
+
+.groupName {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--bone-100);
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.groupIdx {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.items {
+  display: grid;
+}
+
+.item {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.62rem 0.5rem 0.62rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition:
+    padding-left 0.45s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item:hover {
+  padding-left: 0.55rem;
+  background: linear-gradient(90deg, rgba(92, 116, 255, 0.06), transparent 70%);
+}
+
+.itemName {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--bone-200);
+  letter-spacing: -0.005em;
+}
+
+.item:hover .itemName {
+  color: var(--bone-100);
+}
+
+.itemNote {
+  font-size: var(--step--2);
+  line-height: 1.45;
+  color: var(--bone-600);
+}
+
+/* ============================================================
+   path / timeline
+   ============================================================ */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  padding: clamp(1.1rem, 0.9rem + 1vw, 1.7rem) 0 clamp(1.1rem, 0.9rem + 1vw, 1.7rem) 2.1rem;
+  border-top: 1px solid var(--line-soft);
+  transition: background-color 0.45s var(--ease-out);
+}
+
+.entry:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.entry:hover {
+  background: rgba(233, 229, 221, 0.022);
+}
+
+/* the spine */
+.entry::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.entry:first-child::before {
+  top: 1.9rem;
+}
+
+.entry:last-child::before {
+  bottom: 1.9rem;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: 1.7rem;
+  width: 13px;
+  height: 13px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+}
+
+.node i {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1px solid var(--bone-700);
+  background: var(--ink-900);
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    scale 0.45s var(--ease-expo);
+}
+
+.entry:hover .node i {
+  background: var(--signal);
+  border-color: var(--signal);
+  scale: 1.3;
+}
+
+.marker {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+  white-space: nowrap;
+  padding-top: 0.35rem;
+  transition: color 0.4s var(--ease-out);
+}
+
+.entry:hover .marker {
+  color: var(--signal);
+}
+
+.entryBody {
+  min-width: 0;
+}
+
+.entryTitle {
+  font-size: clamp(1.2rem, 0.95rem + 1.3vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  color: var(--bone-100);
+  margin-bottom: 0.45rem;
+}
+
+.entryText {
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--bone-400);
+  max-width: var(--measure);
+}
+
+.entryIndex {
+  position: absolute;
+  right: 0;
+  top: 1.55rem;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--bone-700);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.entry:hover .entryIndex {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .entryIndex {
+    display: none;
+  }
+
+  .entry {
+    padding-left: 1.75rem;
+  }
+}

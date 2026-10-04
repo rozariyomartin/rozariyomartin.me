@@ -1,0 +1,707 @@
+/* ============================================================
+   /writeups — the full archive, rendered on this site.
+   Same type system as the rest: Archivo for headings, mono for
+   data, cobalt for the one thing worth clicking.
+   ============================================================ */
+
+.page {
+  min-height: 100dvh;
+  background: var(--ink-900);
+  color: var(--bone-100);
+  padding-bottom: clamp(4rem, 3rem + 4vw, 8rem);
+}
+
+/* ---------------- top bar ---------------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(8, 9, 10, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 64px;
+  padding-inline: var(--gutter);
+  max-width: 1560px;
+  margin-inline: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+  text-decoration: none;
+  padding: 0.5rem 0.2rem;
+  transition: color 0.3s var(--ease-out);
+}
+
+.back:hover {
+  color: var(--bone-100);
+}
+
+.backMark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bone-200);
+  transition:
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.back:hover .backMark {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.barCount {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--bone-700);
+  white-space: nowrap;
+}
+
+/* ---------------- layout ---------------- */
+
+.shell {
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.head {
+  padding-top: clamp(2.5rem, 2rem + 3vw, 5rem);
+  padding-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--step--2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+  padding-bottom: 0.85rem;
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  margin: 0;
+  max-width: 16ch;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary li {
+  font-family: var(--font-mono), monospace;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+}
+
+.summary b {
+  color: var(--signal);
+  font-weight: 500;
+}
+
+/* ---------------- event groups ---------------- */
+
+.group {
+  padding-top: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.9rem;
+}
+
+.groupName {
+  font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.groupMeta {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+}
+
+.grid {
+  display: grid;
+  gap: 0.6rem;
+  /* Not a 1px-gap-plus-background grid: that paints the empty cells of a
+     one-entry group as filled blocks. */
+}
+
+@media (min-width: 780px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------- cards ---------------- */
+
+.card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: var(--ink-900);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.35s var(--ease-out);
+}
+
+.card:hover {
+  background: rgba(92, 116, 255, 0.05);
+}
+
+.card:hover .cardTitle {
+  color: var(--signal-bright);
+}
+
+.card:hover .cardGo {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chip {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--bone-600);
+}
+
+.chipAuthor {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.chipPlace {
+  border-color: var(--signal);
+  color: var(--ink-900);
+  background: var(--signal);
+  font-weight: 700;
+}
+
+.cardTitle {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--bone-100);
+  transition: color 0.3s var(--ease-out);
+}
+
+.cardNote {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--bone-500);
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.cardSize {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--bone-700);
+}
+
+.cardGo {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.cardGoStatic {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   /writeups/[slug]
+   ============================================================ */
+
+.article {
+  display: grid;
+  gap: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);
+  padding-top: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+}
+
+@media (min-width: 1080px) {
+  .article {
+    grid-template-columns: minmax(0, 1fr) 232px;
+    align-items: start;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+}
+
+.articleBody {
+  min-width: 0;
+}
+
+.articleHead {
+  display: grid;
+  gap: 0.9rem;
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.articleTitle {
+  font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  margin: 0;
+  max-width: 20ch;
+}
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+}
+
+.crumb a {
+  color: var(--bone-600);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.crumb a:hover {
+  color: var(--signal);
+}
+
+.provenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 0;
+}
+
+.provenance a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+  text-decoration: none;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  transition:
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.provenance a:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ---------------- toc ---------------- */
+
+.toc {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .toc {
+    display: block;
+    position: sticky;
+    top: 96px;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line-soft);
+  }
+}
+
+.tocTitle {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+  padding-bottom: 0.7rem;
+}
+
+.tocList {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.tocList a {
+  display: block;
+  padding: 0.28rem 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--bone-600);
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+}
+
+.tocList a:hover {
+  color: var(--bone-100);
+}
+
+.tocList [data-level="3"] a {
+  padding-left: 0.85rem;
+  font-size: 0.74rem;
+  color: var(--bone-700);
+}
+
+/* ============================================================
+   Rendered markdown
+   ============================================================ */
+
+.prose {
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--bone-300);
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--bone-100);
+  margin: 2.6em 0 0.7em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--line-soft);
+}
+
+.prose h3 {
+  font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--bone-200);
+  margin: 1.9em 0 0.5em;
+}
+
+.prose h4 {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--bone-500);
+  margin: 1.6em 0 0.4em;
+}
+
+.prose p {
+  margin: 0 0 1.05em;
+  max-width: 74ch;
+}
+
+.prose a {
+  color: var(--signal-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose a:hover {
+  color: var(--bone-100);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--bone-100);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.3em;
+  max-width: 74ch;
+}
+
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--signal);
+}
+
+.prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.86em;
+  color: var(--bone-100);
+  background: rgba(233, 229, 221, 0.07);
+  padding: 0.12em 0.34em;
+  border-radius: 2px;
+  word-break: break-word;
+}
+
+.prose pre {
+  margin: 0 0 1.35em;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: rgba(233, 229, 221, 0.028);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--bone-300);
+  white-space: pre;
+  word-break: normal;
+}
+
+.prose blockquote {
+  margin: 0 0 1.35em;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 2px solid var(--signal);
+  color: var(--bone-500);
+  max-width: 74ch;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.6em 0 1.35em;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: var(--ink-900);
+}
+
+/* Tables are wrapped at build time so a wide one scrolls instead of
+   pushing the page sideways. */
+/* :global is required — this class is injected as a literal string by
+   scripts/generate-writeups.mjs, so a scoped module name would never match. */
+:global(.tableWrap) {
+  margin: 0 0 1.35em;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+}
+
+.prose table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  margin: 0 0 1.35em;
+  font-size: 0.86rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-500);
+  background: rgba(233, 229, 221, 0.03);
+}
+
+.prose hr {
+  height: 1px;
+  border: 0;
+  background: var(--line-soft);
+  margin: 2.2em 0;
+}
+
+/* ---------------- external notice ---------------- */
+
+.notice {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(233, 229, 221, 0.024);
+  max-width: 62ch;
+}
+
+.noticeP {
+  margin: 0;
+  color: var(--bone-400);
+  line-height: 1.55;
+}
+
+.noticeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.noticeLink:hover {
+  background: var(--signal-glow);
+}
+
+/* ---------------- end matter ---------------- */
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.endNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
+.endLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.4rem 0.15rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.endLink:hover {
+  color: var(--signal);
+}
+
+.endBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-200);
+  text-decoration: none;
+  transition:
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.endBack:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}

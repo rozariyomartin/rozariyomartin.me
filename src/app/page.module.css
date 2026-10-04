@@ -1,0 +1,16 @@
+.legal {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+
+.legal p {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+  max-width: none;
+  line-height: 1.7;
+}

@@ -1,0 +1,52 @@
+.strip {
+  --off: 0px;
+  --vel: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  contain: paint;
+}
+
+.row {
+  display: flex;
+  gap: 0.42rem;
+  white-space: nowrap;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  /* Decorative byte stream, not information. */
+  color: #56544f;
+  transform: translate3d(calc(var(--off) * (1 + var(--r) * 0.12)), 0, 0);
+  will-change: transform;
+  opacity: calc(0.5 + var(--vel) * 0.5);
+}
+
+.row i {
+  font-style: normal;
+  width: 0.62em;
+  text-align: center;
+  transition: color 0.3s var(--ease-out);
+}
+
+/* Bytes near 0xFF — the ones that would stand out in a capture. */
+.row i[data-hot="1"] {
+  color: var(--signal);
+  opacity: calc(0.35 + var(--vel) * 0.65);
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      var(--ink-900) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--ink-900) 100%
+    );
+}

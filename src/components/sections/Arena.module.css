@@ -1,0 +1,334 @@
+.arena {
+  position: relative;
+  overflow: hidden;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.arena .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.kickerAlt {
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--bone-700);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: var(--step--2);
+}
+
+/* ---------------- headline numbers ---------------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+}
+
+@media (min-width: 860px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(1.1rem, 0.9rem + 1.2vw, 1.9rem)
+    clamp(1rem, 0.8rem + 1vw, 1.6rem);
+  background: rgba(8, 9, 10, 0.82);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.statNum {
+  font-size: clamp(2rem, 1.3rem + 3.4vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  color: var(--bone-100);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+}
+
+.statHash {
+  color: var(--signal);
+  font-size: 0.5em;
+  margin-right: 0.06em;
+}
+
+.statOf {
+  font-size: 0.34em;
+  color: var(--bone-700);
+  letter-spacing: 0;
+}
+
+.statLabel {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-600);
+}
+
+/* ---------------- split ---------------- */
+
+.split {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- team ---- */
+
+.teamAlias {
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  color: var(--signal);
+  margin-bottom: 0.6rem;
+}
+
+.teamName {
+  font-size: clamp(1.9rem, 1.3rem + 2.8vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin-bottom: 1.4rem;
+}
+
+.teamMeta {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.teamRow {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: baseline;
+}
+
+.teamRow dt {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+}
+
+.teamRow dd {
+  font-size: var(--step--1);
+  color: var(--bone-200);
+}
+
+.teamLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  color: var(--bone-300, var(--bone-400));
+  transition:
+    border-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    background-color 0.4s var(--ease-out);
+}
+
+.link span:last-child {
+  font-size: 0.7rem;
+  color: var(--bone-700);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.link:hover {
+  border-color: var(--signal);
+  color: var(--bone-100);
+  background: rgba(92, 116, 255, 0.06);
+}
+
+.link:hover span:last-child {
+  color: var(--signal);
+  transform: translate(2px, -2px);
+}
+
+/* ---- profile ---- */
+
+.profileHandle {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--bone-100);
+  margin-bottom: 0.6rem;
+}
+
+.profileLede {
+  font-size: var(--step--1);
+  color: var(--bone-400);
+  margin-bottom: 1.25rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tagItem {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-400);
+  background: rgba(8, 9, 10, 0.6);
+  transition:
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-expo);
+}
+
+/* Staggered entrance, matching the note order so it reads as a set. */
+.tagItem:nth-child(1) {
+  animation-delay: 0ms;
+}
+.tagItem:nth-child(2) {
+  animation-delay: 40ms;
+}
+.tagItem:nth-child(3) {
+  animation-delay: 80ms;
+}
+.tagItem:nth-child(4) {
+  animation-delay: 120ms;
+}
+.tagItem:nth-child(5) {
+  animation-delay: 160ms;
+}
+.tagItem:nth-child(6) {
+  animation-delay: 200ms;
+}
+.tagItem:nth-child(7) {
+  animation-delay: 240ms;
+}
+
+.tagItem:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+  transform: translateY(-2px);
+}
+
+/* ---------------- standings ---------------- */
+
+/* ---------------- closing cta ---------------- */
+
+.ctaRow {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(233, 229, 221, 0.024);
+}
+
+@media (min-width: 860px) {
+  .ctaRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.ctaText {
+  font-size: var(--step-2);
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  max-width: 24ch;
+  color: var(--bone-100);
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem 1.4rem;
+  background: var(--signal);
+  color: var(--ink-900);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 2px;
+  white-space: nowrap;
+  justify-self: start;
+  transition:
+    background-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.ctaBtn:hover {
+  background: var(--signal-bright);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 860px) {
+  .ctaBtn {
+    justify-self: end;
+  }
+}
+
+/* ---- team ---- */
+
+.teamAlias {
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  color: var(--signal);
+  margin-bottom: 0.6rem;
+}
+
+.team {
+  min-width: 0;
+}
+
+.profile {
+  min-width: 0;
+}
+
+.profileHandle {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--bone-100);
+  margin-bottom: 0.6rem;
+}
+
+.profileLede {
+  font-size: var(--step--1);
+  color: var(--bone-400);
+  margin-bottom: 1.25rem;
+}

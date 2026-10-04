@@ -1,0 +1,144 @@
+/* Fallback artefacts: raw evidence rather than decoration. */
+
+.chain {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--ink-850);
+  overflow: hidden;
+}
+
+/* ---- key/value chain ---- */
+
+.link {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.link:last-child {
+  border-bottom: 0;
+}
+
+.linkKey {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.linkVal {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--bone-400);
+}
+
+/* ---- payload code ---- */
+
+.code {
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(233, 229, 221, 0.02);
+}
+
+.codeLabel {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-700);
+  margin-bottom: 0.6rem;
+}
+
+.codeBody {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--bone-200);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chainSteps {
+  display: grid;
+}
+
+.chainStep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--bone-400);
+}
+
+.chainStep:last-child {
+  border-bottom: 0;
+}
+
+.chainNum {
+  font-size: 10px;
+  color: var(--bone-700);
+  padding-top: 0.25em;
+}
+
+/* ---- byte strip ---- */
+
+.bytes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.byte {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1 1 130px;
+  padding: 0.8rem 0.7rem;
+  border-right: 1px solid var(--line-soft);
+  background: rgba(233, 229, 221, 0.015);
+}
+
+.byte:last-child {
+  border-right: 0;
+}
+
+.byte .mono {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bone-400);
+  line-height: 1;
+}
+
+.byte[data-hot="true"] {
+  background: rgba(92, 116, 255, 0.07);
+}
+
+.byte[data-hot="true"] .mono {
+  color: var(--signal);
+}
+
+.byteLabel {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--bone-700);
+  letter-spacing: 0.02em;
+}
+
+.note {
+  padding: 0.9rem;
+}
+
+.note p {
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--bone-400);
+  max-width: 46ch;
+}

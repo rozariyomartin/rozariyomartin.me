@@ -1,0 +1,117 @@
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Three wrappers, three transforms. Cells inside never restyle after
+   mount — their offsets come from custom properties fixed at build time. */
+.layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.layer[data-layer="0"] {
+  z-index: 1;
+}
+
+.layer[data-layer="1"] {
+  z-index: 2;
+}
+
+.layer[data-layer="2"] {
+  z-index: 3;
+}
+
+/* ------------------------------------------------------------------ *
+ * Static per-cell transform. --ap pulls the cell away from the
+ * viewer, --z jitters it, so the field reads as a volume of type
+ * rather than a flat texture.
+ * ------------------------------------------------------------------ */
+
+.word,
+.glyph {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-mono), monospace;
+  transform: translate3d(
+    calc(var(--ap) * var(--z) * -18px),
+    calc(var(--ap) * var(--z) * 7px),
+    0
+  );
+}
+
+.word {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  /* Decorative: deliberately below the AA threshold, it is texture. */
+  color: #ddd8cf;
+  opacity: calc((1 - var(--ap) * 0.5) * 0.4);
+}
+
+.glyph {
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  color: #9a968e;
+  opacity: calc((1 - var(--ap) * 0.6) * 0.26);
+}
+
+/* Farther layers are quieter and smaller; nearer ones carry the signal. */
+.layer[data-layer="1"] .word {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: #6e6b66;
+  opacity: calc((1 - var(--ap) * 0.58) * 0.32);
+}
+
+.layer[data-layer="1"] .glyph {
+  opacity: calc((1 - var(--ap) * 0.66) * 0.22);
+}
+
+.layer[data-layer="2"] .word {
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  color: #56544f;
+  opacity: calc((1 - var(--ap) * 0.62) * 0.26);
+}
+
+.layer[data-layer="2"] .glyph {
+  font-size: 6.5px;
+  opacity: calc((1 - var(--ap) * 0.7) * 0.17);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 70% at 50% 48%,
+    transparent 0%,
+    rgba(8, 9, 10, 0.4) 62%,
+    rgba(8, 9, 10, 0.86) 100%
+  );
+}
+
+@media (max-width: 720px) {
+  .word {
+    font-size: 7.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .glyph {
+    font-size: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transform: none !important;
+  }
+}
