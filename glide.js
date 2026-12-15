@@ -17,26 +17,38 @@ function glide(now){
   expected = scrollY
   frame = done ? 0 : requestAnimationFrame(glide)
 }
-addEventListener('wheel', e => {
-  if (motion.matches || !e.cancelable || e.ctrlKey || e.shiftKey || e.metaKey ||
-      e.deltaX || !e.deltaY || e.deltaMode > 1 || e.target.closest('pre,table') ||
-      (!e.deltaMode && (Math.abs(e.deltaY)<80 || !Number.isInteger(e.deltaY)))) return stop()
+function wheel(e){
+  if (motion.matches || e.defaultPrevented || !e.cancelable || e.ctrlKey ||
+      e.shiftKey || e.metaKey || e.deltaX || !e.deltaY || e.deltaMode > 1 ||
+      e.target.closest('pre,table,input,select,textarea')) return stop()
+
   const delta = e.deltaY * (e.deltaMode ? 36 : 1)
-  if (frame && (target-scrollY)*delta <= 0) stop()
-  target = Math.round(Math.max(0, Math.min(document.documentElement.scrollHeight-innerHeight,
-    (frame ? target : scrollY) + delta)))
-  if (target === scrollY) return stop()
+  const precise = !e.deltaMode && (Math.abs(delta) < 80 || !Number.isInteger(delta))
+  // Only start smoothing on a coarse step. Keep smaller same-direction
+  // follow-ups in that glide so we never discard its untravelled distance.
+  if (frame && ((target-scrollY)*delta <= 0 || Math.abs(scrollY-expected)>1)) stop()
+  if (!frame && precise) return
+  const max = document.documentElement.scrollHeight - innerHeight
+  target = Math.max(0, Math.min(max, (frame ? target : scrollY) + delta))
+  if (Math.abs(target-scrollY)<0.5) return stop()
   e.preventDefault()
   if (!frame){
     expected = scrollY
     previous = performance.now()-10
     frame = requestAnimationFrame(glide)
   }
-}, {passive:false})
+}
+const pointer = matchMedia('(any-pointer:fine)')
+function bindWheel(){
+  stop()
+  removeEventListener('wheel',wheel)
+  if (pointer.matches && !motion.matches) addEventListener('wheel',wheel,{passive:false})
+}
+bindWheel()
+pointer.addEventListener('change',bindWheel)
+motion.addEventListener('change',bindWheel)
 for (const event of ['pointerdown','keydown','touchstart','blur','hashchange','pagehide'])
   addEventListener(event,stop,{passive:true})
-motion.addEventListener('change',stop)
-
 
 // Animate on entry, with fully visible content as the fallback.
 if ('IntersectionObserver' in window && Element.prototype.animate) {
