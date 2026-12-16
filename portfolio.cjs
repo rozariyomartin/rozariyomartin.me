@@ -7,7 +7,7 @@ const mail='mailto:rozariyomartin@gmail.com'
 const link=(u,t)=>'<a href="'+u+'">'+t+' ↗</a>'
 const row=(n,d,t,u)=>'<a class="row" href="'+u+'"><small>'+n+'</small><b>'+t+'</b><span>'+d+'</span><i>↗</i></a>'
 const list=a=>a.map(x=>row(x.category,x.event,x.title,x.external?x.repo:'./'+x.slug+'/index.html')).join('')
-const site='https://rozariyomartin.me/'
+const site='https://rozariyomartin.xyz/'
 const urls=[]
 // Keep the first visit independent of additional render-blocking requests.
 const ink=fs.readFileSync('ink.webp').toString('base64')
@@ -42,7 +42,7 @@ const local=notes.filter(x=>x.html)
 for(const [i,x] of local.entries())save('writeups/'+x.slug+'/index.html',page('../../',x.title,`<section class=reading><a href="../index.html">← All writeups</a><h1>${x.title}</h1><small>${x.event} / ${x.category} / ${x.role}</small><div>${x.html.replace(/<a href="file:[^"]+">([\s\S]*?)<\/a>/g,'$1').replace(/href="\((https:[^"]+)\)"/g,'href="$1"').replaceAll(' / loading=', ' loading=')}</div>${link(x.repo,'Source')}<div class=next>Next writeup ${link('../'+local[(i+1)%local.length].slug+'/index.html',local[(i+1)%local.length].title)}</div></section>`))
 save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>')
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
-save('CNAME','rozariyomartin.me\n')
+save('CNAME','rozariyomartin.xyz\n')
 save('.nojekyll','')
 save('style.css',fs.readFileSync('portfolio.css'))
 

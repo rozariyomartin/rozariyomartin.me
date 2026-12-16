@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rozariyomartin.me"),
+  metadataBase: new URL("https://rozariyomartin.xyz"),
   title: {
     default: `${IDENTITY.name} — Offensive Security`,
     template: `%s · ${IDENTITY.shortName}`,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rozariyomartin.me",
+    url: "https://rozariyomartin.xyz",
     siteName: IDENTITY.name,
     title: `${IDENTITY.name} — Offensive Security`,
     description:
